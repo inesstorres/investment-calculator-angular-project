@@ -1,5 +1,6 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, Input, input } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
+import { InvestmentService } from '../investment.service';
 
 @Component({
   selector: 'app-investment-results',
@@ -9,13 +10,13 @@ import { Component, Input, input } from '@angular/core';
   styleUrl: './investment-results.component.css',
 })
 export class InvestmentResultsComponent {
-  // results = input<...>();
-  @Input() results?: {
-    year: number;
-    interest: number;
-    valueEndOfYear: number;
-    annualInvestment: number;
-    totalInterest: number;
-    totalAmountInvested: number;
-  }[]; //An array full of objects with that shape
+  private investmentService = inject(InvestmentService);
+
+  // get results() {
+  //   return this.investmentService.resultData;
+  // }
+
+  // results = this.investmentService.resultData.asReadonly();
+
+  results = computed(() => this.investmentService.resultData());
 }
